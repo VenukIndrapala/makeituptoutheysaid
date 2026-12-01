@@ -18,7 +18,7 @@
       </defs>
 
       <!-- black door strip (sits behind the bear) -->
-      <g class="door-back"><rect class="door__edge" x="183" y="44" width="6" height="2400"/></g>
+      <g class="door-back"><rect id="doorEdge" class="door__edge" x="183" y="44" width="0" height="2400"/></g>
 
       <!-- bear (behind the door) -->
       <g class="critter bear" id="bear" data-mood="curious">
@@ -56,8 +56,8 @@
 
       <!-- door -->
       <g class="door">
-        <rect class="door__body" x="189" y="44" width="144" height="2400"/>
-        <rect class="door__shade" x="189" y="44" width="12" height="2400"/>
+        <rect id="doorBody" class="door__body" x="183" y="44" width="150" height="2400"/>
+        <rect id="doorShade" class="door__shade" x="183" y="44" width="0" height="2400"/>
         <rect class="door__panel" x="219" y="78" width="40" height="132" rx="1"/>
         <rect class="door__panel" x="275" y="78" width="40" height="132" rx="1"/>
         <rect class="door__handle" x="207" y="238" width="11" height="11" rx="1"/>
