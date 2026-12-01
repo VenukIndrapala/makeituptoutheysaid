@@ -11,6 +11,9 @@
   const doorEdge = $('doorEdge'), doorBody = $('doorBody'), doorShade = $('doorShade');
   const rays = $('rays'), hint = $('hint');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const card = $('card'), pwForm = $('pwForm'), pw = $('pw'), pwMsg = $('pwMsg'), nextScene = $('nextScene');
+  const PASSWORD = 'said100did0';
+  let unlocked = false;
 
   const ANCHOR = { x: 130, y: 141 };  // where the cord leaves the bulb cap
   const REST = { x: 130, y: 204 };    // resting position of the cord's ball
@@ -95,6 +98,27 @@
   }
   frame.last = performance.now();
 
+  /* ---------- password card ---------- */
+  function showCard(open) {
+    card.classList.toggle('is-open', open);
+    card.inert = !open;
+    if (!open) { pw.value = ''; pwMsg.textContent = ''; pw.blur(); }
+  }
+  pwForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (pw.value === PASSWORD) {
+      unlocked = true;
+      seq++;                          // stop the bear
+      showCard(false);
+      nextScene.classList.add('is-on');
+      nextScene.setAttribute('aria-hidden', 'false');
+    } else {
+      pwMsg.textContent = 'Wrong password';
+      pwForm.classList.remove('is-shaking'); void pwForm.offsetWidth; pwForm.classList.add('is-shaking');
+      pw.select();
+    }
+  });
+
   /* ---------- light on / off ---------- */
   function buildRays() {
     for (let a = -180; a <= 0; a += 22.5) {
@@ -129,11 +153,12 @@
     hint.classList.add('is-hidden');
     wa = 11; wp = 0;                 // cord squiggle
     const id = ++seq;                // cancel any running bear sequence
+    showCard(next);                  // card is only there while the light is on
     if (next) { flash(); runBear(id); } else { retract(); }
   }
 
   /* ---------- the bear ---------- */
-    // animate one value in `crit` (bearX, armX, armY, door) to a target
+  // animate one value in `crit` (bearX, armX, armY, door) to a target
   const tweenTo = (prop, to, ms, ease, id, onUpdate) => {
     const from = crit[prop];
     return tween(ms, ease, (p) => {
@@ -142,6 +167,7 @@
       renderCritters();
     }, id);
   };
+
   async function runBear(id) {
   if (!(await wait(1500, id))) return;
   if (!(await tweenTo('door', 0.4, 400, easeOut, id))) return;       // door cracks open
@@ -180,7 +206,7 @@
     if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 5) drag.moved = true;
   }
   async function tapPull() {
-    if (busy) return;
+    if (busy || unlocked) return;
     busy = true; pullY = 32;
     await wait(150);
     setLight(!state.on);
@@ -188,7 +214,7 @@
   }
 
   cord.addEventListener('pointerdown', (e) => {
-    if (busy) return;
+    if (busy || unlocked) return;
     e.preventDefault();
     cord.setPointerCapture(e.pointerId);
     drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, moved: false, maxPull: 0 };
@@ -216,6 +242,7 @@
   requestAnimationFrame(frame);
   if (START_ON) {
     wa = 11;
+    setTimeout(() => showCard(true), 400);
     runBear(seq);
   } else {
     state.on = false;
