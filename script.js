@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const START_ON = false;              // true = page opens with the light on and the bear about to peek
+  const START_ON = true;              // true = page opens with the light on and the bear about to peek
   const root = document.documentElement;
   const svg = document.getElementById('scene');
   const $ = (id) => document.getElementById(id);
@@ -12,7 +12,8 @@
   const rays = $('rays'), hint = $('hint');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   const card = $('card'), pwForm = $('pwForm'), pw = $('pw'), pwMsg = $('pwMsg'), nextScene = $('nextScene');
-  const PASSWORD = 'said100did0';
+  const UNLOCK_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';   // same .../exec link used in visitlog.js
+  let checking = false;
   let unlocked = false;
 
   const ANCHOR = { x: 130, y: 141 };  // where the cord leaves the bulb cap
@@ -104,18 +105,33 @@
     card.inert = !open;
     if (!open) { pw.value = ''; pwMsg.textContent = ''; pw.blur(); }
   }
-  pwForm.addEventListener('submit', (e) => {
+  pwForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (pw.value === PASSWORD) {
-      unlocked = true;
-      seq++;                          // stop the bear
-      showCard(false);
-      nextScene.classList.add('is-on');
-      nextScene.setAttribute('aria-hidden', 'false');
-    } else {
-      pwMsg.textContent = 'Wrong password';
-      pwForm.classList.remove('is-shaking'); void pwForm.offsetWidth; pwForm.classList.add('is-shaking');
-      pw.select();
+    if (checking || !pw.value) return;
+    checking = true;
+    pwMsg.textContent = 'Checking…';
+    try {
+      const res = await fetch(UNLOCK_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'unlock', password: pw.value })
+      });
+      const r = await res.json();
+      if (r.ok) {
+        unlocked = true;
+        seq++;                          // stop the bear
+        showCard(false);                // also clears the typed password
+        if (r.reveal) nextScene.firstElementChild.textContent = r.reveal;
+        nextScene.classList.add('is-on');
+        nextScene.setAttribute('aria-hidden', 'false');
+      } else {
+        pwMsg.textContent = r.locked ? 'Too many tries. Try again later.' : 'Wrong password';
+        pwForm.classList.remove('is-shaking'); void pwForm.offsetWidth; pwForm.classList.add('is-shaking');
+        pw.select();
+      }
+    } catch (err) {
+      pwMsg.textContent = "Can't reach the server. Try again.";
+    } finally {
+      checking = false;
     }
   });
 
