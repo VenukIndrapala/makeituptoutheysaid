@@ -133,6 +133,15 @@
   }
 
   /* ---------- the bear ---------- */
+    // animate one value in `crit` (bearX, armX, armY, door) to a target
+  const tweenTo = (prop, to, ms, ease, id, onUpdate) => {
+    const from = crit[prop];
+    return tween(ms, ease, (p) => {
+      crit[prop] = lerp(from, to, p);
+      if (onUpdate) onUpdate();
+      renderCritters();
+    }, id);
+  };
   async function runBear(id) {
   if (!(await wait(1500, id))) return;
   if (!(await tweenTo('door', 0.4, 400, easeOut, id))) return;       // door cracks open
