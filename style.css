@@ -110,7 +110,9 @@ circle.cord__hit { stroke-width: 0; pointer-events: fill; }
 .bear[data-mood="grumpy"] .bear__mouth-open { opacity: 1; }
 .bear[data-mood="grumpy"] .bear__mouth-shut { opacity: 0; }
 
-#scene .bear__brow { transition: transform .3s; transform: rotate(26deg); }
+#scene .bear__brow { transition: transform .3s; }
+.bear__brow--l { transform: rotate(-26deg); }
+.bear__brow--r { transform: rotate(26deg); }
 .bear[data-mood="grumpy"] .bear__brow { transform: rotate(0deg); }
 
 .arm__limb { fill: #7a4220; }
