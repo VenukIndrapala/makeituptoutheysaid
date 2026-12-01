@@ -56,13 +56,13 @@ body {
 
 .stage {
   height: 100%;
-  padding-top: 130px;              /* room for the password card above the bulb and door */
+  padding-top: 150px;              /* room for the password card above the bulb and door */
   display: grid;
   place-items: center;
 }
 
 #scene {
-  width: min(96vw, 820px, calc((100vh - 150px) * 1.4286));
+  width: min(96vw, 820px, calc((100vh - 170px) * 1.4286));
   aspect-ratio: 400 / 280;
   overflow: visible; /* lets the door run off the bottom of the screen */
 }
@@ -134,7 +134,7 @@ circle.cord__hit { stroke-width: 0; pointer-events: fill; }
 .hint.is-hidden { opacity: 0; }
 /* ---------- Password card ---------- */
 .card {
-  position: fixed; top: max(14px, env(safe-area-inset-top)); left: 50%;
+  position: fixed; top: max(40px, env(safe-area-inset-top)); left: 50%;
   width: min(88vw, 320px); padding: 14px 18px 16px;
   background: var(--door); border: 2.5px solid var(--panel); border-radius: 12px;
   box-shadow: 0 10px 24px rgba(40, 24, 10, .28), inset 0 0 0 3px rgba(255, 255, 255, .06);
