@@ -130,13 +130,13 @@
   /* ---------- the bear ---------- */
   async function runBear(id) {
     if (!(await wait(1500, id))) return;
-    bear.dataset.mood = 'curious';
-    if (!(await tweenTo('bearX', 45, 700, easeOut, id))) return;         // ear peeks out
-    if (!(await wait(450, id))) return;
-    if (!(await tweenTo('bearX', 0, 500, easeOut, id))) return;          // head and eye show
-    if (!(await wait(700, id))) return;
-    bear.dataset.mood = 'grumpy';
-    if (!(await tweenTo('bearX', -17, 450, easeOut, id))) return;        // leans out, mouth shows
+      bear.dataset.mood = 'curious';
+  if (!(await tweenTo('bearX', 62, 700, easeOut, id))) return;         // ear peeks out
+  if (!(await wait(450, id))) return;
+  if (!(await tweenTo('bearX', 22, 500, easeOut, id))) return;         // head and eye show
+  if (!(await wait(700, id))) return;
+  bear.dataset.mood = 'grumpy';
+  if (!(await tweenTo('bearX', 0, 450, easeOut, id))) return;          // leans out, mouth shows
     if (!(await wait(1800, id))) return;
     bear.dataset.mood = 'curious';
     if (!(await tweenTo('bearX', BEAR_HIDDEN, 800, easeIn, id))) return; // ducks back
