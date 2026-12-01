@@ -84,6 +84,19 @@
     </svg>
   </main>
   <p class="hint" id="hint">Pull the cord</p>
+  <!-- password card (slides in from the top while the light is on) -->
+  <section class="card" id="card" aria-label="Password" inert>
+    <h2 class="card__title">Insert Password</h2>
+    <form class="card__form" id="pwForm" autocomplete="off">
+      <input class="card__input" id="pw" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password">
+      <button class="card__btn" type="submit" aria-label="Submit password">&rarr;</button>
+    </form>
+    <p class="card__msg" id="pwMsg" role="alert"></p>
+  </section>
+
+  <!-- placeholder for the next scene (shown after the correct password) -->
+  <div class="next" id="nextScene" aria-hidden="true"><p>Next scene goes here</p></div>
+
   <script src="script.js"></script>
 </body>
 </html>
