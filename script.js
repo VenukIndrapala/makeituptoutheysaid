@@ -11,9 +11,9 @@
   const rays = $('rays'), hint = $('hint');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
 
-  const ANCHOR = { x: 130, y: 126 };  // where the cord leaves the bulb cap
-  const REST = { x: 130, y: 198 };    // resting position of the cord's ball
-  const BEAR_HIDDEN = 90, ARM_HIDDEN = 100;
+  const ANCHOR = { x: 130, y: 138 };  // where the cord leaves the bulb cap
+  const REST = { x: 130, y: 204 };    // resting position of the cord's ball
+  const BEAR_HIDDEN = 100, ARM_HIDDEN = 80;
 
   /* ---------- helpers ---------- */
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -96,8 +96,8 @@
   function buildRays() {
     for (let a = -180; a <= 0; a += 22.5) {
       const r = (a * Math.PI) / 180, ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-      ln.setAttribute('x1', 50 + Math.cos(r) * 47); ln.setAttribute('y1', 38 + Math.sin(r) * 47);
-      ln.setAttribute('x2', 50 + Math.cos(r) * 60); ln.setAttribute('y2', 38 + Math.sin(r) * 60);
+      ln.setAttribute('x1', 130 + Math.cos(r) * 43); ln.setAttribute('y1', 60 + Math.sin(r) * 43);
+      ln.setAttribute('x2', 130 + Math.cos(r) * 56); ln.setAttribute('y2', 60 + Math.sin(r) * 56);
       rays.appendChild(ln);
     }
   }
@@ -131,20 +131,22 @@
   async function runBear(id) {
     if (!(await wait(1500, id))) return;
     bear.dataset.mood = 'curious';
-    if (!(await tweenTo('bearX', 46, 700, easeOut, id))) return;       // peek out
-    if (!(await wait(500, id))) return;
+    if (!(await tweenTo('bearX', 45, 700, easeOut, id))) return;         // ear peeks out
+    if (!(await wait(450, id))) return;
+    if (!(await tweenTo('bearX', 0, 500, easeOut, id))) return;          // head and eye show
+    if (!(await wait(700, id))) return;
     bear.dataset.mood = 'grumpy';
-    if (!(await tweenTo('bearX', 0, 550, easeOut, id))) return;        // lean out fully
-    if (!(await wait(2600, id))) return;
+    if (!(await tweenTo('bearX', -17, 450, easeOut, id))) return;        // leans out, mouth shows
+    if (!(await wait(1800, id))) return;
     bear.dataset.mood = 'curious';
-    if (!(await tweenTo('bearX', BEAR_HIDDEN, 650, easeIn, id))) return; // duck back
+    if (!(await tweenTo('bearX', BEAR_HIDDEN, 800, easeIn, id))) return; // ducks back
     if (!(await wait(600, id))) return;
 
-    busy = true;                                                      // paw reaches for the cord
+    busy = true;                                                         // paw reaches for the cord
     if (!(await tweenTo('armX', 0, 750, easeOut, id))) return;
     if (!(await wait(250, id))) return;
     if (!(await tweenTo('armY', 38, 450, easeInOut, id, () => { pullY = crit.armY; }))) return;
-    setLight(false);                                                  // light off, paw retracts
+    setLight(false);                                                     // light off, paw retracts
   }
 
   /* ---------- pointer / keyboard ---------- */
