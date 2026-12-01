@@ -1,7 +1,7 @@
 // Sends one anonymous "visit" ping to your Google Apps Script web app.
 (() => {
-  const URL_ = 'PASTE_YOUR_WEB_APP_URL_HERE';          // the .../exec link from Apps Script
-  const TOKEN = 'change-me-to-a-random-string';        // must match TOKEN in Code.gs
+  const URL_ = 'https://script.google.com/macros/s/AKfycbwoR_jPXgX85zxfUcxW-Hods-urIJgwwTU4sQ1On7srq8g_zVMqDZVLzQ2qSdIUpcNQ/exec';          // the .../exec link from Apps Script
+  const TOKEN = 'vk-L0g!x82QmZv';        // must match TOKEN in Code.gs
 
   try {
     if (!URL_ || URL_.startsWith('PASTE')) return;
