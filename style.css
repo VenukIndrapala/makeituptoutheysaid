@@ -56,12 +56,13 @@ body {
 
 .stage {
   height: 100%;
+  padding-top: 130px;              /* room for the password card above the bulb and door */
   display: grid;
   place-items: center;
 }
 
 #scene {
-  width: min(96vw, 820px);
+  width: min(96vw, 820px, calc((100vh - 150px) * 1.4286));
   aspect-ratio: 400 / 280;
   overflow: visible; /* lets the door run off the bottom of the screen */
 }
@@ -131,3 +132,45 @@ circle.cord__hit { stroke-width: 0; pointer-events: fill; }
   color: var(--hint); transition: opacity .6s, color .45s; pointer-events: none;
 }
 .hint.is-hidden { opacity: 0; }
+/* ---------- Password card ---------- */
+.card {
+  position: fixed; top: max(14px, env(safe-area-inset-top)); left: 50%;
+  width: min(88vw, 320px); padding: 14px 18px 16px;
+  background: var(--door); border: 2.5px solid var(--panel); border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(40, 24, 10, .28), inset 0 0 0 3px rgba(255, 255, 255, .06);
+  transform: translate(-50%, calc(-100% - 40px));
+  transition: transform .7s cubic-bezier(.2, .9, .2, 1), background-color .45s, border-color .45s;
+  z-index: 5; text-align: center;
+}
+.card.is-open { transform: translate(-50%, 0); }
+.card__title {
+  margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: #3a2412;
+}
+.card__form { display: flex; gap: 8px; }
+.card__input {
+  flex: 1; min-width: 0; padding: 10px 12px; font: inherit; font-size: .95rem; color: #2b1a0d;
+  background: #ecd6a5; border: 2px solid var(--panel); border-radius: 8px; outline: none;
+}
+.card__input::placeholder { color: #8c7966; }
+.card__input:focus { border-color: #7a4220; box-shadow: 0 0 0 3px rgba(122, 66, 32, .25); }
+.card__btn {
+  width: 42px; border: 0; border-radius: 8px; cursor: pointer; font-size: 1.15rem; font-weight: 700;
+  color: #3a2412; background: var(--handle); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .15);
+}
+.card__btn:active { transform: translateY(1px); }
+.card__btn:focus-visible { outline: 3px solid #7a4220; outline-offset: 2px; }
+.card__msg { min-height: 1.1em; margin: 8px 0 0; font-size: .78rem; color: #6c2a14; }
+.card__form.is-shaking { animation: shake .4s; }
+@keyframes shake {
+  20% { transform: translateX(-7px); } 40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); } 80% { transform: translateX(3px); }
+}
+
+/* ---------- Placeholder next scene ---------- */
+.next {
+  position: fixed; inset: 0; z-index: 10; display: grid; place-items: center;
+  background: #1d1815; color: #ecd6a5; font-size: 1.1rem; letter-spacing: .1em; text-transform: uppercase;
+  opacity: 0; pointer-events: none; transition: opacity .8s;
+}
+.next.is-on { opacity: 1; pointer-events: auto; }
