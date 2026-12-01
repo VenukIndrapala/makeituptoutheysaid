@@ -12,7 +12,7 @@
   const rays = $('rays'), hint = $('hint');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   const card = $('card'), pwForm = $('pwForm'), pw = $('pw'), pwMsg = $('pwMsg'), nextScene = $('nextScene');
-  const UNLOCK_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';   // same .../exec link used in visitlog.js
+  const UNLOCK_URL = 'https://script.google.com/macros/s/AKfycbwoR_jPXgX85zxfUcxW-Hods-urIJgwwTU4sQ1On7srq8g_zVMqDZVLzQ2qSdIUpcNQ/exec';   // same .../exec link used in visitlog.js
   let checking = false;
   let unlocked = false;
 
