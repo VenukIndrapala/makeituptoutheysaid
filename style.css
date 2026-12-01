@@ -2,18 +2,19 @@
 :root {
   --bg: #ecd6a5;
   --door: #a8957f;
+  --door-shade: #917a64;
   --panel: #8c7966;
   --edge: #141414;
   --handle: #e9c96b;
-  --glass: #dfe9a6;
+  --glass: rgba(218, 234, 163, .9);
   --stroke: #111;
-  --cap: #b4b6b6;
+  --cap: #b2b4b4;
   --cap-shine: #dcdede;
-  --cap-line: #8b8e8e;
+  --cap-shine-op: 0;
+  --neck: #7f9444;
   --cord: #111;
-  --filament: #fff;
+  --filament: #f6fbd6;
   --shine-op: 0;
-  --glow: 1;
   --crit: 1;
   --hint: #7d6a45;
 }
@@ -22,18 +23,19 @@
 :root[data-on="false"] {
   --bg: #26343e;
   --door: #3d332d;
+  --door-shade: #2e2520;
   --panel: #1d1815;
   --edge: #0b0b0b;
   --handle: #8a6a1e;
-  --glass: rgba(150, 185, 200, .14);
-  --stroke: #a9bcc6;
-  --cap: #6b6e6f;
+  --glass: rgba(130, 160, 175, .18);
+  --stroke: #c5d0d6;
+  --cap: #5f6364;
   --cap-shine: #929596;
-  --cap-line: #4c4e4f;
+  --cap-shine-op: .55;
+  --neck: rgba(255, 255, 255, .3);
   --cord: #8fa1ab;
   --filament: transparent;
-  --shine-op: .8;
-  --glow: 0;
+  --shine-op: .9;
   --crit: .4;
   --hint: #6f808a;
 }
@@ -66,22 +68,22 @@ body {
 
 #scene * { transition: fill .45s, stroke .45s, opacity .45s; }
 
-.glow { opacity: var(--glow); }
-
 /* ---------- Door ---------- */
 .door__body   { fill: var(--door); }
+.door__shade  { fill: var(--door-shade); }
 .door__edge   { fill: var(--edge); }
-.door__panel  { fill: none; stroke: var(--panel); stroke-width: 3; }
+.door__panel  { fill: none; stroke: var(--panel); stroke-width: 2.5; }
 .door__handle { fill: var(--handle); }
 
 /* ---------- Bulb ---------- */
-.bulb__glass { fill: var(--glass); stroke: var(--stroke); stroke-width: 3; stroke-linejoin: round; }
-.bulb__filament { fill: none; stroke: var(--filament); stroke-width: 2.4; stroke-linecap: round; opacity: .7; }
-.bulb__shine { fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; opacity: var(--shine-op); }
-.bulb__cap { fill: var(--cap); stroke: var(--stroke); stroke-width: 3; stroke-linejoin: round; }
-.bulb__cap-shine { fill: var(--cap-shine); }
-.bulb__cap-lines { fill: none; stroke: var(--cap-line); stroke-width: 1.6; }
-.bulb__rays { transform-box: fill-box; transform-origin: center; opacity: 0; }
+.bulb__glass { fill: var(--glass); stroke: var(--stroke); stroke-width: 3.2; stroke-linejoin: round; }
+.bulb__neck { fill: rgba(255, 255, 255, .18); stroke: var(--neck); stroke-width: 1.5; stroke-dasharray: 3 2.5; }
+.bulb__filament { fill: none; stroke: var(--filament); stroke-width: 2.2; stroke-linecap: round; opacity: .9; }
+.bulb__shine { fill: none; stroke: #f3f8cf; stroke-width: 3; stroke-linecap: round; opacity: .55; }
+:root[data-on="false"] .bulb__shine { stroke: #fff; opacity: var(--shine-op); }
+.bulb__cap { fill: var(--cap); stroke: var(--stroke); stroke-width: 3.2; stroke-linejoin: round; }
+.bulb__cap-shine { fill: var(--cap-shine); opacity: var(--cap-shine-op); }
+.bulb__rays { transform-box: view-box; transform-origin: 130px 60px; opacity: 0; }
 .bulb__rays line { stroke: #f5e0a3; stroke-width: 3; stroke-linecap: round; }
 
 /* ---------- Cord ---------- */
@@ -96,12 +98,11 @@ circle.cord__hit { stroke-width: 0; pointer-events: fill; }
 /* ---------- Bear & paw ---------- */
 .critter { filter: brightness(var(--crit)); transition: filter .45s; }
 
-.bear__ear, .bear__head { fill: #7b3a17; stroke: #5b2a10; stroke-width: 2; }
-.bear__ear-in { fill: #c98a6b; }
-.bear__muzzle { fill: #eab9a3; }
-.bear__dark { fill: #1b0f0a; }
+.bear__ear, .bear__head { fill: #7a4220; }
+.bear__ear-in, .bear__muzzle { fill: #e9b6a1; }
+.bear__eye, .bear__mouth-open { fill: #1b0f0a; }
 .bear__mouth-shut { fill: none; stroke: #1b0f0a; stroke-width: 2; stroke-linecap: round; }
-.bear__brow { stroke: #2b150a; stroke-width: 2.8; stroke-linecap: round;
+.bear__brow { stroke: #1b0f0a; stroke-width: 2.6; stroke-linecap: round;
   transform-box: fill-box; transform-origin: center; }
 
 #scene .bear__mouth-open, #scene .bear__mouth-shut { transition: opacity .2s; }
@@ -109,14 +110,11 @@ circle.cord__hit { stroke-width: 0; pointer-events: fill; }
 .bear[data-mood="grumpy"] .bear__mouth-open { opacity: 1; }
 .bear[data-mood="grumpy"] .bear__mouth-shut { opacity: 0; }
 
-#scene .bear__brow { transition: transform .3s; transform: rotate(-8deg); }
-.bear[data-mood="grumpy"] .bear__brow { transform: rotate(24deg); }
+#scene .bear__brow { transition: transform .3s; transform: rotate(26deg); }
+.bear[data-mood="grumpy"] .bear__brow { transform: rotate(0deg); }
 
-.bear__bob { transform-box: fill-box; transform-origin: center; animation: bob 1.6s ease-in-out infinite; }
-@keyframes bob { 50% { transform: rotate(2.5deg) translateY(1px); } }
-
-.arm__limb { fill: #7b3a17; stroke: #5b2a10; stroke-width: 2; }
-.arm__pad  { fill: #d9a08a; }
+.arm__limb { fill: #7a4220; }
+.arm__pad  { fill: #e9b6a1; }
 
 /* ---------- Hint ---------- */
 .hint {
