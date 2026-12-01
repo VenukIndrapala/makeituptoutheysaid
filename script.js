@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const START_ON = true;              // true = page opens with the light on and the bear about to peek
+  const START_ON = false;              // true = page opens with the light on and the bear about to peek
   const root = document.documentElement;
   const svg = document.getElementById('scene');
   const $ = (id) => document.getElementById(id);
