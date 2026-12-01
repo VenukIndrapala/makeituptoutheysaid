@@ -98,16 +98,22 @@ circle.cord__hit { stroke-width: 0; pointer-events: fill; }
 /* ---------- Bear & paw ---------- */
 .critter { filter: brightness(var(--crit)); transition: filter .45s; }
 
-.bear__ear, .bear__head { fill: #7a4220; }
+.bear__ear { fill: #7a4220; }
+.bear__head { fill: url(#bearGrad); }
 .bear__ear-in, .bear__muzzle { fill: #e9b6a1; }
-.bear__eye, .bear__nose, .bear__mouth-open { fill: #1b0f0a; }
+.bear__ear-shade { fill: #d99c87; }
+.bear__muzzle-hi { fill: #f4d0be; opacity: .75; }
+.bear__eye, .bear__mouth-open { fill: #1b0f0a; }
+.bear__shine { fill: #fff; opacity: .9; }
+.bear__tongue { fill: #c9594f; opacity: 0; }
 .bear__mouth-shut { fill: none; stroke: #1b0f0a; stroke-width: 2; stroke-linecap: round; }
-.bear__brow { stroke: #1b0f0a; stroke-width: 2.6; stroke-linecap: round;
+.bear__brow { stroke: #1b0f0a; stroke-width: 3; stroke-linecap: round;
   transform-box: fill-box; transform-origin: center; }
 
-#scene .bear__mouth-open, #scene .bear__mouth-shut { transition: opacity .2s; }
+#scene .bear__mouth-open, #scene .bear__mouth-shut, #scene .bear__tongue { transition: opacity .2s; }
 .bear__mouth-open { opacity: 0; }
-.bear[data-mood="grumpy"] .bear__mouth-open { opacity: 1; }
+.bear[data-mood="grumpy"] .bear__mouth-open,
+.bear[data-mood="grumpy"] .bear__tongue { opacity: 1; }
 .bear[data-mood="grumpy"] .bear__mouth-shut { opacity: 0; }
 
 #scene .bear__brow { transition: transform .3s; }
