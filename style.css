@@ -77,9 +77,9 @@ body {
 
 /* ---------- Bulb ---------- */
 .bulb__glass { fill: var(--glass); stroke: var(--stroke); stroke-width: 3.2; stroke-linejoin: round; }
-.bulb__neck { fill: rgba(255, 255, 255, .18); stroke: var(--neck); stroke-width: 1.5; stroke-dasharray: 3 2.5; }
-.bulb__filament { fill: none; stroke: var(--filament); stroke-width: 2.2; stroke-linecap: round; opacity: .9; }
-.bulb__shine { fill: none; stroke: #f3f8cf; stroke-width: 3; stroke-linecap: round; opacity: .55; }
+.bulb__neck { fill: rgba(255, 255, 255, .3); stroke: var(--neck); stroke-width: 1.4; stroke-dasharray: 2.6 2.2; }
+.bulb__filament { fill: none; stroke: var(--filament); stroke-width: 2; stroke-linecap: round; opacity: .9; }
+.bulb__shine { fill: none; stroke: #eef6c4; stroke-width: 3.4; stroke-linecap: round; opacity: .65; }
 :root[data-on="false"] .bulb__shine { stroke: #fff; opacity: var(--shine-op); }
 .bulb__cap { fill: var(--cap); stroke: var(--stroke); stroke-width: 3.2; stroke-linejoin: round; }
 .bulb__cap-shine { fill: var(--cap-shine); opacity: var(--cap-shine-op); }
