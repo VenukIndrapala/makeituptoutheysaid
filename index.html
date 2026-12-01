@@ -10,55 +10,69 @@
 <body>
   <main class="stage">
     <svg id="scene" viewBox="0 0 400 280" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A light bulb on a pull cord next to a door, with a bear hiding behind it">
-<rect class="door__edge" x="183" y="44" width="6" height="2400"/>
+      <defs>
+        <radialGradient id="bearGrad" cx="35%" cy="30%" r="80%">
+          <stop offset="0" stop-color="#8f4e29"/>
+          <stop offset="1" stop-color="#6c3818"/>
+        </radialGradient>
+      </defs>
+
+      <!-- black door strip (sits behind the bear) -->
+      <g class="door-back"><rect class="door__edge" x="183" y="44" width="6" height="2400"/></g>
+
       <!-- bear (behind the door) -->
       <g class="critter bear" id="bear" data-mood="curious">
-  <g id="bearShift">
-    <g transform="translate(170 145) rotate(-49)">
-      <circle class="bear__ear" cx="-41" cy="-42" r="14"/>
-      <circle class="bear__ear-in" cx="-41" cy="-42" r="9"/>
-      <circle class="bear__ear" cx="41" cy="-42" r="14"/>
-      <circle class="bear__ear-in" cx="41" cy="-42" r="9"/>
-      <circle class="bear__head" r="49"/>
-      <ellipse class="bear__muzzle" cx="-14" cy="30" rx="21" ry="14"/>
-      <ellipse class="bear__mouth-open" cx="0" cy="18" rx="8.5" ry="10.5"/>
-      <path class="bear__mouth-shut" d="M-8 20 Q-2 24 4 20"/>
-      <circle class="bear__eye" cx="-19" cy="-4" r="4.5"/>
-      <circle class="bear__eye" cx="19" cy="-4" r="4.5"/>
-      <line class="bear__brow bear__brow--l" x1="-27.5" y1="-20" x2="-8" y2="-9"/>
-      <line class="bear__brow bear__brow--r" x1="27" y1="-20" x2="8" y2="-9"/>
-    </g>
-  </g>
-</g>
+        <g id="bearShift">
+          <g transform="translate(170 145) rotate(-49) scale(.82)">
+            <circle class="bear__ear" cx="-41" cy="-42" r="14"/>
+            <circle class="bear__ear-in" cx="-41" cy="-42" r="9"/>
+            <circle class="bear__ear-shade" cx="-40.2" cy="-41" r="5.5"/>
+            <circle class="bear__ear" cx="41" cy="-42" r="14"/>
+            <circle class="bear__ear-in" cx="41" cy="-42" r="9"/>
+            <circle class="bear__ear-shade" cx="41.8" cy="-41" r="5.5"/>
+            <circle class="bear__head" r="49"/>
+            <ellipse class="bear__muzzle" cx="-14" cy="30" rx="21" ry="14"/>
+            <ellipse class="bear__muzzle-hi" cx="-21" cy="26" rx="9" ry="4.5"/>
+            <ellipse class="bear__mouth-open" cx="0" cy="18" rx="8.5" ry="10.5"/>
+            <ellipse class="bear__tongue" cx="0" cy="25" rx="5.5" ry="3.5"/>
+            <path class="bear__mouth-shut" d="M-8 20 Q-2 24 4 20"/>
+            <circle class="bear__eye" cx="-19" cy="-4" r="4.5"/>
+            <circle class="bear__shine" cx="-20.5" cy="-5.6" r="1.4"/>
+            <circle class="bear__eye" cx="19" cy="-4" r="4.5"/>
+            <circle class="bear__shine" cx="17.5" cy="-5.6" r="1.4"/>
+            <line class="bear__brow bear__brow--l" x1="-27.5" y1="-20" x2="-8" y2="-9"/>
+            <line class="bear__brow bear__brow--r" x1="27" y1="-20" x2="8" y2="-9"/>
+          </g>
+        </g>
+      </g>
 
       <!-- paw that pulls the cord -->
       <g class="critter" id="arm">
-  <g id="armShift">
-    <rect class="arm__limb" x="122" y="190" width="100" height="28" rx="14"/>
-    <ellipse class="arm__pad" cx="133" cy="204" rx="8" ry="10"/>
-  </g>
-</g>
+        <g id="armShift">
+          <rect class="arm__limb" x="122" y="190" width="100" height="28" rx="14"/>
+          <ellipse class="arm__pad" cx="133" cy="204" rx="8" ry="10"/>
+        </g>
+      </g>
 
       <!-- door -->
       <g class="door">
-  <rect class="door__body" x="183" y="44" width="150" height="2400"/>
-  <rect class="door__shade" x="189" y="44" width="12" height="2400"/>
-  <rect class="door__body" x="189" y="44" width="144" height="2400"/>
-  <rect class="door__panel" x="219" y="78" width="40" height="132" rx="1"/>
-  <rect class="door__panel" x="275" y="78" width="40" height="132" rx="1"/>
-  <rect class="door__handle" x="207" y="238" width="11" height="11" rx="1"/>
-</g>
+        <rect class="door__body" x="189" y="44" width="144" height="2400"/>
+        <rect class="door__shade" x="189" y="44" width="12" height="2400"/>
+        <rect class="door__panel" x="219" y="78" width="40" height="132" rx="1"/>
+        <rect class="door__panel" x="275" y="78" width="40" height="132" rx="1"/>
+        <rect class="door__handle" x="207" y="238" width="11" height="11" rx="1"/>
+      </g>
 
       <!-- bulb -->
       <g class="bulb">
-  <g class="bulb__rays" id="rays"></g>
-  <path class="bulb__glass" d="M114 106 C114 98 108 93 102.4 83.1 A36 36 0 1 1 157.6 83.1 C152 93 146 98 146 106 Z"/>
-  <ellipse class="bulb__neck" cx="130" cy="106" rx="16" ry="5"/>
-  <path class="bulb__filament" d="M120.5 84 L124.5 96 M139.5 84 L135.5 96"/>
-  <path class="bulb__shine" d="M106 54 C106 44 111 36 120 31"/>
-  <path class="bulb__cap" d="M114 106 H146 V130 Q146 140 136 140 H124 Q114 140 114 130 Z"/>
-  <rect class="bulb__cap-shine" x="117.5" y="111" width="5" height="22" rx="2.5"/>
-</g>
+        <g class="bulb__rays" id="rays"></g>
+        <path class="bulb__glass" d="M114 106 C114 98 108 93 102.4 83.1 A36 36 0 1 1 157.6 83.1 C152 93 146 98 146 106 Z"/>
+        <ellipse class="bulb__neck" cx="130" cy="106" rx="16" ry="5"/>
+        <path class="bulb__filament" d="M120.5 84 L124.5 96 M139.5 84 L135.5 96"/>
+        <path class="bulb__shine" d="M106 54 C106 44 111 36 120 31"/>
+        <path class="bulb__cap" d="M114 106 H146 V130 Q146 140 136 140 H124 Q114 140 114 130 Z"/>
+        <rect class="bulb__cap-shine" x="117.5" y="111" width="5" height="22" rx="2.5"/>
+      </g>
 
       <!-- pull cord -->
       <g id="cord" class="cord" tabindex="0" role="switch" aria-checked="true" aria-label="Light pull cord (drag down, or press Enter)">
