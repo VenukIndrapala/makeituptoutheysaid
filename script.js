@@ -8,6 +8,7 @@
   const cord = $('cord'), cordLine = $('cordLine'), cordHit = $('cordHit');
   const ball = $('cordBall'), hitBall = $('cordHitBall');
   const bear = $('bear'), bearShift = $('bearShift'), armShift = $('armShift');
+  const doorEdge = $('doorEdge'), doorBody = $('doorBody'), doorShade = $('doorShade');
   const rays = $('rays'), hint = $('hint');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
 
@@ -36,19 +37,21 @@
 
   /* ---------- state ---------- */
   const state = { on: true };
-  const crit = { bearX: BEAR_HIDDEN, armX: ARM_HIDDEN, armY: 0 };
+  const crit = { bearX: BEAR_HIDDEN, armX: ARM_HIDDEN, armY: 0, door: 0 };
   let busy = false;      // true while the paw or a tap is acting on the cord
   let drag = null;       // active pointer drag
   let pullY = null;      // forced pull distance (tap / paw)
 
   const renderCritters = () => {
-    bearShift.setAttribute('transform', `translate(${crit.bearX} 0)`);
-    armShift.setAttribute('transform', `translate(${crit.armX} ${crit.armY})`);
-  };
-  const tweenTo = (prop, to, ms, ease, id, extra) => {
-    const from = crit[prop];
-    return tween(ms, ease, (p) => { crit[prop] = lerp(from, to, p); if (extra) extra(); renderCritters(); }, id);
-  };
+  bearShift.setAttribute('transform', `translate(${crit.bearX} 0)`);
+  armShift.setAttribute('transform', `translate(${crit.armX} ${crit.armY})`);
+  const t = crit.door;                       // 0 = closed, 1 = open
+  doorEdge.setAttribute('width', 6 * t);
+  doorBody.setAttribute('x', 183 + 6 * t);
+  doorBody.setAttribute('width', 150 - 6 * t);
+  doorShade.setAttribute('x', 183 + 6 * t);
+  doorShade.setAttribute('width', 12 * t);
+};
 
   /* ---------- cord physics ---------- */
   let bx = REST.x, by = REST.y, vx = 0, vy = 0;
@@ -106,14 +109,16 @@
     { duration: 650, easing: 'ease-out' });
 
   function retract() {
-    const b0 = crit.bearX, a0 = crit.armX, y0 = crit.armY;
-    pullY = null;
-    bear.dataset.mood = 'curious';
-    tween(650, easeInOut, (p) => {
-      crit.bearX = lerp(b0, BEAR_HIDDEN, p); crit.armX = lerp(a0, ARM_HIDDEN, p); crit.armY = lerp(y0, 0, p);
-      renderCritters();
-    }).then(() => { busy = false; });
-  }
+  const b0 = crit.bearX, a0 = crit.armX, y0 = crit.armY, d0 = crit.door;
+  pullY = null;
+  bear.dataset.mood = 'curious';
+  tween(650, easeInOut, (p) => {
+    crit.bearX = lerp(b0, BEAR_HIDDEN, p); crit.armX = lerp(a0, ARM_HIDDEN, p); crit.armY = lerp(y0, 0, p);
+    renderCritters();
+  }).then(() => { busy = false; });
+  // the door shuts once the paw has pulled back
+  wait(350).then(() => tween(450, easeIn, (p) => { crit.door = lerp(d0, 0, p); renderCritters(); }));
+}
 
   function setLight(next) {
     if (state.on === next) return;
@@ -129,8 +134,12 @@
 
   /* ---------- the bear ---------- */
   async function runBear(id) {
-    if (!(await wait(1500, id))) return;
-      bear.dataset.mood = 'curious';
+  if (!(await wait(1500, id))) return;
+  if (!(await tweenTo('door', 0.4, 400, easeOut, id))) return;       // door cracks open
+  if (!(await wait(350, id))) return;
+  if (!(await tweenTo('door', 1, 500, easeInOut, id))) return;       // door swings open
+  if (!(await wait(250, id))) return;
+  bear.dataset.mood = 'curious';
   if (!(await tweenTo('bearX', 62, 700, easeOut, id))) return;         // ear peeks out
   if (!(await wait(450, id))) return;
   if (!(await tweenTo('bearX', 22, 500, easeOut, id))) return;         // head and eye show
