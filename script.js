@@ -11,7 +11,7 @@
   const rays = $('rays'), hint = $('hint');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
 
-  const ANCHOR = { x: 130, y: 138 };  // where the cord leaves the bulb cap
+  const ANCHOR = { x: 130, y: 141 };  // where the cord leaves the bulb cap
   const REST = { x: 130, y: 204 };    // resting position of the cord's ball
   const BEAR_HIDDEN = 100, ARM_HIDDEN = 80;
 
