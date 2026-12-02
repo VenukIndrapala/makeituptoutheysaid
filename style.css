@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Josefin Sans";
+  src: url("fonts/JosefinSans.ttf") format("truetype");
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ---------- Theme: light ON (default) ---------- */
 :root {
   --bg: #ecd6a5;
@@ -51,7 +59,7 @@ body {
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Josefin Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 .stage {
@@ -174,3 +182,4 @@ circle.cord__hit { stroke-width: 0; pointer-events: fill; }
   opacity: 0; pointer-events: none; transition: opacity .8s;
 }
 .next.is-on { opacity: 1; pointer-events: auto; }
+input, button { font-family: inherit; }
