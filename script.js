@@ -127,7 +127,7 @@ setTimeout(() => {
   const frame = document.createElement('iframe');
   frame.className = 'scene-frame';
   frame.title = 'Surprise';
-  frame.setAttribute('sandbox', 'allow-scripts');
+  frame.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
   frame.srcdoc = r.scene || '';
   nextScene.appendChild(frame);
 }, 900);
