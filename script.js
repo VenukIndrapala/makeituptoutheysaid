@@ -120,9 +120,17 @@
         unlocked = true;
         seq++;                          // stop the bear
         showCard(false);                // also clears the typed password
-        if (r.reveal) nextScene.firstElementChild.textContent = r.reveal;
         nextScene.classList.add('is-on');
         nextScene.setAttribute('aria-hidden', 'false');
+        // the scene arrives from the server only now; show it once the screen has faded to black
+setTimeout(() => {
+  const frame = document.createElement('iframe');
+  frame.className = 'scene-frame';
+  frame.title = 'Surprise';
+  frame.setAttribute('sandbox', 'allow-scripts');
+  frame.srcdoc = r.scene || '';
+  nextScene.appendChild(frame);
+}, 900);
       } else {
         pwMsg.textContent = r.locked ? 'Too many tries. Try again later.' : 'Wrong password';
         pwForm.classList.remove('is-shaking'); void pwForm.offsetWidth; pwForm.classList.add('is-shaking');
